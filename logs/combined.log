@@ -1,0 +1,205 @@
+2026-05-29 14:08:38 [INFO]: BullMQ queue initialized: lead-processing
+2026-05-29 14:08:38 [INFO]: MongoDB connected: mongo
+2026-05-29 14:08:38 [INFO]: Worker started, listening on queue: lead-processing
+2026-05-29 14:08:38 [INFO]: BullMQ queue initialized: lead-processing
+2026-05-29 14:08:39 [INFO]: MongoDB connected: mongo
+2026-05-29 14:08:39 [INFO]: Geta Lead Pipeline API running on port 3000
+2026-05-29 14:08:39 [INFO]: Environment: development
+2026-05-29 14:08:39 [INFO]: Routing thresholds — High: 70, Medium: 40
+2026-05-29 14:09:37 [INFO]: GET /api/admin/health | {"status":200,"duration_ms":38,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:10:21 [INFO]: GET /api/admin/health | {"status":200,"duration_ms":7,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:10:41 [INFO]: Processing lead [attempt 1] | {"lead_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093","job_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093"}
+2026-05-29 14:10:41 [INFO]: Lead queued | {"lead_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093","source":"webhook","email":"priya.sharma@enterprise.com"}
+2026-05-29 14:10:41 [INFO]: POST /api/leads/webhook | {"status":202,"duration_ms":218,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:10:42 [DEBUG]: Starting AI enrichment | {"lead_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093","email":"priya.sharma@enterprise.com"}
+2026-05-29 14:10:45 [INFO]: AI enrichment completed | {"lead_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093","intent":"evaluating","urgency":"high","duration_ms":3658}
+2026-05-29 14:10:45 [DEBUG]: Deterministic score calculated | {"lead_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093","score":86,"breakdown":{"intent_signal":75,"urgency_signal":80,"completeness_signal":100,"company_signal":100}}
+2026-05-29 14:10:49 [INFO]: Lead scoring completed | {"lead_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093","lead_score":86,"confidence":90,"duration_ms":3574}
+2026-05-29 14:10:49 [INFO]: Lead routed | {"lead_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093","queue":"sales","lead_score":86,"effective_score":86,"confidence_score":90}
+2026-05-29 14:10:49 [INFO]: Lead pipeline completed | {"lead_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093","queue":"sales","score":86,"total_ms":7644}
+2026-05-29 14:10:49 [INFO]: Job completed | {"job_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093","result":{"lead_id":"37ed5aae-9f75-4a7a-bca4-d736a0317093","status":"completed","queue":"sales","score":86,"duration_ms":7644}}
+2026-05-29 14:12:47 [INFO]: GET /api/admin/health | {"status":200,"duration_ms":6,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:13:21 [INFO]: Processing lead [attempt 1] | {"lead_id":"d032e878-dfa5-4d6f-9ada-bcb1c198cbb6","job_id":"d032e878-dfa5-4d6f-9ada-bcb1c198cbb6"}
+2026-05-29 14:13:21 [INFO]: Lead queued | {"lead_id":"d032e878-dfa5-4d6f-9ada-bcb1c198cbb6","source":"webhook","email":"priya.sharma@enterprise.com"}
+2026-05-29 14:13:21 [INFO]: POST /api/leads/webhook | {"status":202,"duration_ms":50,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:13:21 [WARN]: Lead rejected as duplicate | {"lead_id":"d032e878-dfa5-4d6f-9ada-bcb1c198cbb6","email":"priya.sharma@enterprise.com"}
+2026-05-29 14:13:21 [INFO]: Job completed | {"job_id":"d032e878-dfa5-4d6f-9ada-bcb1c198cbb6","result":{"lead_id":"d032e878-dfa5-4d6f-9ada-bcb1c198cbb6","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:13:40 [INFO]: GET /api/leads/d032e878-dfa5-4d6f-9ada-bcb1c198cbb6 | {"status":200,"duration_ms":77,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:14:42 [WARN]: POST /api/leads/csv | {"status":400,"duration_ms":35,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:16:01 [INFO]: Processing lead [attempt 1] | {"lead_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee","job_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee","source":"csv","email":"sarah.chen@techcorp.io"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5","source":"csv","email":"rahul@startupxyz.com"}
+2026-05-29 14:16:01 [INFO]: Processing lead [attempt 1] | {"lead_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5","job_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"fed8e49b-e727-487d-8312-5c06b24be8ff","source":"csv","email":"emily.watson@globalretail.com"}
+2026-05-29 14:16:01 [DEBUG]: Starting AI enrichment | {"lead_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee","email":"sarah.chen@techcorp.io"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"6ef5c8b4-d220-4dc6-ad2b-4dd06e89a0ae","source":"csv","email":"test@mailinator.com"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"9513786c-5131-4e01-ada6-c142d85b0dd1","source":"csv","email":"james@agencypro.co"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0","source":"csv","email":"priya.sharma@enterprise-solutions.com"}
+2026-05-29 14:16:01 [INFO]: Processing lead [attempt 1] | {"lead_id":"fed8e49b-e727-487d-8312-5c06b24be8ff","job_id":"fed8e49b-e727-487d-8312-5c06b24be8ff"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"6163eb76-7317-4d7a-94c8-e58757bfde74","source":"csv","email":"liu.wei@airesearch.org"}
+2026-05-29 14:16:01 [INFO]: Processing lead [attempt 1] | {"lead_id":"6ef5c8b4-d220-4dc6-ad2b-4dd06e89a0ae","job_id":"6ef5c8b4-d220-4dc6-ad2b-4dd06e89a0ae"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"8e54818c-87ff-4198-9a02-b4b292eb6161","source":"csv","email":"marcus.j@scalefund.com"}
+2026-05-29 14:16:01 [INFO]: Processing lead [attempt 1] | {"lead_id":"9513786c-5131-4e01-ada6-c142d85b0dd1","job_id":"9513786c-5131-4e01-ada6-c142d85b0dd1"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788","source":"csv","email":"ananya@medtech-innovations.com"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"d0192019-f149-44c1-806c-78d02f351496","source":"csv","email":"fake@guerrillamail.com"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35","source":"csv","email":"derek.chow@logisticspro.net"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"56959e7d-b12c-4d32-bf16-704945be3796","source":"csv","email":"sofia.rossi@designstudio.it"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"67452426-51af-4e47-a752-8de29464bcc6","source":"csv","email":"noname@example.com"}
+2026-05-29 14:16:01 [DEBUG]: Starting AI enrichment | {"lead_id":"fed8e49b-e727-487d-8312-5c06b24be8ff","email":"emily.watson@globalretail.com"}
+2026-05-29 14:16:01 [INFO]: Lead queued | {"lead_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9","source":"csv","email":"kevin@b2bsaas.io"}
+2026-05-29 14:16:01 [INFO]: POST /api/leads/csv | {"status":202,"duration_ms":562,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:16:01 [DEBUG]: Starting AI enrichment | {"lead_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5","email":"rahul@startupxyz.com"}
+2026-05-29 14:16:01 [WARN]: Lead rejected at validation | {"lead_id":"6ef5c8b4-d220-4dc6-ad2b-4dd06e89a0ae","reason":"Disposable/spam email domain detected: mailinator.com"}
+2026-05-29 14:16:01 [INFO]: Job completed | {"job_id":"6ef5c8b4-d220-4dc6-ad2b-4dd06e89a0ae","result":{"lead_id":"6ef5c8b4-d220-4dc6-ad2b-4dd06e89a0ae","status":"rejected","reason":"Disposable/spam email domain detected: mailinator.com"}}
+2026-05-29 14:16:02 [INFO]: Processing lead [attempt 1] | {"lead_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0","job_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0"}
+2026-05-29 14:16:02 [DEBUG]: Starting AI enrichment | {"lead_id":"9513786c-5131-4e01-ada6-c142d85b0dd1","email":"james@agencypro.co"}
+2026-05-29 14:16:02 [DEBUG]: Starting AI enrichment | {"lead_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0","email":"priya.sharma@enterprise-solutions.com"}
+2026-05-29 14:16:04 [INFO]: AI enrichment completed | {"lead_id":"9513786c-5131-4e01-ada6-c142d85b0dd1","intent":"evaluating","urgency":"high","duration_ms":2611}
+2026-05-29 14:16:04 [DEBUG]: Deterministic score calculated | {"lead_id":"9513786c-5131-4e01-ada6-c142d85b0dd1","score":79,"breakdown":{"intent_signal":75,"urgency_signal":80,"completeness_signal":100,"company_signal":65}}
+2026-05-29 14:16:05 [INFO]: AI enrichment completed | {"lead_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5","intent":"purchase_ready","urgency":"critical","duration_ms":3733}
+2026-05-29 14:16:05 [DEBUG]: Deterministic score calculated | {"lead_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5","score":94,"breakdown":{"intent_signal":100,"urgency_signal":100,"completeness_signal":100,"company_signal":70}}
+2026-05-29 14:16:05 [INFO]: AI enrichment completed | {"lead_id":"fed8e49b-e727-487d-8312-5c06b24be8ff","intent":"evaluating","urgency":"medium","duration_ms":3995}
+2026-05-29 14:16:05 [DEBUG]: Deterministic score calculated | {"lead_id":"fed8e49b-e727-487d-8312-5c06b24be8ff","score":79,"breakdown":{"intent_signal":75,"urgency_signal":50,"completeness_signal":100,"company_signal":100}}
+2026-05-29 14:16:06 [INFO]: AI enrichment completed | {"lead_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee","intent":"evaluating","urgency":"high","duration_ms":4868}
+2026-05-29 14:16:06 [DEBUG]: Deterministic score calculated | {"lead_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee","score":86,"breakdown":{"intent_signal":75,"urgency_signal":80,"completeness_signal":100,"company_signal":100}}
+2026-05-29 14:16:06 [INFO]: Lead scoring completed | {"lead_id":"9513786c-5131-4e01-ada6-c142d85b0dd1","lead_score":79,"confidence":85,"duration_ms":2218}
+2026-05-29 14:16:06 [INFO]: Lead routed | {"lead_id":"9513786c-5131-4e01-ada6-c142d85b0dd1","queue":"sales","lead_score":79,"effective_score":79,"confidence_score":85}
+2026-05-29 14:16:07 [INFO]: Lead pipeline completed | {"lead_id":"9513786c-5131-4e01-ada6-c142d85b0dd1","queue":"sales","score":79,"total_ms":5370}
+2026-05-29 14:16:07 [INFO]: Job completed | {"job_id":"9513786c-5131-4e01-ada6-c142d85b0dd1","result":{"lead_id":"9513786c-5131-4e01-ada6-c142d85b0dd1","status":"completed","queue":"sales","score":79,"duration_ms":5370}}
+2026-05-29 14:16:07 [INFO]: Processing lead [attempt 1] | {"lead_id":"6163eb76-7317-4d7a-94c8-e58757bfde74","job_id":"6163eb76-7317-4d7a-94c8-e58757bfde74"}
+2026-05-29 14:16:07 [DEBUG]: Starting AI enrichment | {"lead_id":"6163eb76-7317-4d7a-94c8-e58757bfde74","email":"liu.wei@airesearch.org"}
+2026-05-29 14:16:07 [INFO]: AI enrichment completed | {"lead_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0","intent":"evaluating","urgency":"high","duration_ms":5492}
+2026-05-29 14:16:07 [DEBUG]: Deterministic score calculated | {"lead_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0","score":86,"breakdown":{"intent_signal":75,"urgency_signal":80,"completeness_signal":100,"company_signal":100}}
+2026-05-29 14:16:07 [INFO]: Lead scoring completed | {"lead_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5","lead_score":94,"confidence":90,"duration_ms":2228}
+2026-05-29 14:16:07 [INFO]: Lead routed | {"lead_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5","queue":"sales","lead_score":94,"effective_score":94,"confidence_score":90}
+2026-05-29 14:16:07 [INFO]: Lead pipeline completed | {"lead_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5","queue":"sales","score":94,"total_ms":6514}
+2026-05-29 14:16:07 [INFO]: Job completed | {"job_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5","result":{"lead_id":"bae410e3-dcbf-4f76-8a8f-b63a56f525b5","status":"completed","queue":"sales","score":94,"duration_ms":6514}}
+2026-05-29 14:16:07 [INFO]: Processing lead [attempt 1] | {"lead_id":"8e54818c-87ff-4198-9a02-b4b292eb6161","job_id":"8e54818c-87ff-4198-9a02-b4b292eb6161"}
+2026-05-29 14:16:08 [DEBUG]: Starting AI enrichment | {"lead_id":"8e54818c-87ff-4198-9a02-b4b292eb6161","email":"marcus.j@scalefund.com"}
+2026-05-29 14:16:08 [INFO]: Lead scoring completed | {"lead_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee","lead_score":86,"confidence":90,"duration_ms":1943}
+2026-05-29 14:16:08 [INFO]: Lead routed | {"lead_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee","queue":"sales","lead_score":86,"effective_score":86,"confidence_score":90}
+2026-05-29 14:16:08 [INFO]: Lead pipeline completed | {"lead_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee","queue":"sales","score":86,"total_ms":6989}
+2026-05-29 14:16:08 [INFO]: Job completed | {"job_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee","result":{"lead_id":"139ceefa-f90e-4d0c-93fe-3b842f5b0eee","status":"completed","queue":"sales","score":86,"duration_ms":6989}}
+2026-05-29 14:16:08 [INFO]: Processing lead [attempt 1] | {"lead_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788","job_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788"}
+2026-05-29 14:16:08 [INFO]: Lead scoring completed | {"lead_id":"fed8e49b-e727-487d-8312-5c06b24be8ff","lead_score":79,"confidence":85,"duration_ms":2562}
+2026-05-29 14:16:08 [INFO]: Lead routed | {"lead_id":"fed8e49b-e727-487d-8312-5c06b24be8ff","queue":"sales","lead_score":79,"effective_score":79,"confidence_score":85}
+2026-05-29 14:16:08 [INFO]: Lead pipeline completed | {"lead_id":"fed8e49b-e727-487d-8312-5c06b24be8ff","queue":"sales","score":79,"total_ms":6915}
+2026-05-29 14:16:08 [DEBUG]: Starting AI enrichment | {"lead_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788","email":"ananya@medtech-innovations.com"}
+2026-05-29 14:16:08 [INFO]: Job completed | {"job_id":"fed8e49b-e727-487d-8312-5c06b24be8ff","result":{"lead_id":"fed8e49b-e727-487d-8312-5c06b24be8ff","status":"completed","queue":"sales","score":79,"duration_ms":6915}}
+2026-05-29 14:16:08 [INFO]: Processing lead [attempt 1] | {"lead_id":"d0192019-f149-44c1-806c-78d02f351496","job_id":"d0192019-f149-44c1-806c-78d02f351496"}
+2026-05-29 14:16:08 [WARN]: Lead rejected at validation | {"lead_id":"d0192019-f149-44c1-806c-78d02f351496","reason":"Disposable/spam email domain detected: guerrillamail.com"}
+2026-05-29 14:16:08 [INFO]: Job completed | {"job_id":"d0192019-f149-44c1-806c-78d02f351496","result":{"lead_id":"d0192019-f149-44c1-806c-78d02f351496","status":"rejected","reason":"Disposable/spam email domain detected: guerrillamail.com"}}
+2026-05-29 14:16:08 [INFO]: Processing lead [attempt 1] | {"lead_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35","job_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35"}
+2026-05-29 14:16:08 [DEBUG]: Starting AI enrichment | {"lead_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35","email":"derek.chow@logisticspro.net"}
+2026-05-29 14:16:10 [INFO]: AI enrichment completed | {"lead_id":"6163eb76-7317-4d7a-94c8-e58757bfde74","intent":"partnership","urgency":"medium","duration_ms":2974}
+2026-05-29 14:16:10 [DEBUG]: Deterministic score calculated | {"lead_id":"6163eb76-7317-4d7a-94c8-e58757bfde74","score":62,"breakdown":{"intent_signal":60,"urgency_signal":50,"completeness_signal":100,"company_signal":40}}
+2026-05-29 14:16:10 [INFO]: Lead scoring completed | {"lead_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0","lead_score":86,"confidence":90,"duration_ms":2453}
+2026-05-29 14:16:10 [INFO]: Lead routed | {"lead_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0","queue":"sales","lead_score":86,"effective_score":86,"confidence_score":90}
+2026-05-29 14:16:10 [INFO]: Lead pipeline completed | {"lead_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0","queue":"sales","score":86,"total_ms":8169}
+2026-05-29 14:16:10 [INFO]: Job completed | {"job_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0","result":{"lead_id":"f824938a-0bec-47fc-a5f8-e5507088dcc0","status":"completed","queue":"sales","score":86,"duration_ms":8169}}
+2026-05-29 14:16:10 [INFO]: Processing lead [attempt 1] | {"lead_id":"56959e7d-b12c-4d32-bf16-704945be3796","job_id":"56959e7d-b12c-4d32-bf16-704945be3796"}
+2026-05-29 14:16:10 [DEBUG]: Starting AI enrichment | {"lead_id":"56959e7d-b12c-4d32-bf16-704945be3796","email":"sofia.rossi@designstudio.it"}
+2026-05-29 14:16:10 [INFO]: AI enrichment completed | {"lead_id":"8e54818c-87ff-4198-9a02-b4b292eb6161","intent":"evaluating","urgency":"medium","duration_ms":2599}
+2026-05-29 14:16:10 [DEBUG]: Deterministic score calculated | {"lead_id":"8e54818c-87ff-4198-9a02-b4b292eb6161","score":79,"breakdown":{"intent_signal":75,"urgency_signal":50,"completeness_signal":100,"company_signal":100}}
+2026-05-29 14:16:11 [INFO]: AI enrichment completed | {"lead_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35","intent":"evaluating","urgency":"high","duration_ms":2692}
+2026-05-29 14:16:11 [DEBUG]: Deterministic score calculated | {"lead_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35","score":82,"breakdown":{"intent_signal":75,"urgency_signal":80,"completeness_signal":100,"company_signal":80}}
+2026-05-29 14:16:12 [INFO]: Lead scoring completed | {"lead_id":"6163eb76-7317-4d7a-94c8-e58757bfde74","lead_score":62,"confidence":75,"duration_ms":2097}
+2026-05-29 14:16:12 [INFO]: Lead routed | {"lead_id":"6163eb76-7317-4d7a-94c8-e58757bfde74","queue":"nurture","lead_score":62,"effective_score":62,"confidence_score":75}
+2026-05-29 14:16:12 [INFO]: AI enrichment completed | {"lead_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788","intent":"purchase_ready","urgency":"high","duration_ms":3665}
+2026-05-29 14:16:12 [INFO]: Lead pipeline completed | {"lead_id":"6163eb76-7317-4d7a-94c8-e58757bfde74","queue":"nurture","score":62,"total_ms":5192}
+2026-05-29 14:16:12 [DEBUG]: Deterministic score calculated | {"lead_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788","score":95,"breakdown":{"intent_signal":100,"urgency_signal":80,"completeness_signal":100,"company_signal":100}}
+2026-05-29 14:16:12 [INFO]: Job completed | {"job_id":"6163eb76-7317-4d7a-94c8-e58757bfde74","result":{"lead_id":"6163eb76-7317-4d7a-94c8-e58757bfde74","status":"completed","queue":"nurture","score":62,"duration_ms":5192}}
+2026-05-29 14:16:12 [INFO]: Processing lead [attempt 1] | {"lead_id":"67452426-51af-4e47-a752-8de29464bcc6","job_id":"67452426-51af-4e47-a752-8de29464bcc6"}
+2026-05-29 14:16:12 [INFO]: Lead scoring completed | {"lead_id":"8e54818c-87ff-4198-9a02-b4b292eb6161","lead_score":79,"confidence":85,"duration_ms":1646}
+2026-05-29 14:16:12 [WARN]: Lead rejected at validation | {"lead_id":"67452426-51af-4e47-a752-8de29464bcc6","reason":"Missing required field: name"}
+2026-05-29 14:16:12 [INFO]: Job completed | {"job_id":"67452426-51af-4e47-a752-8de29464bcc6","result":{"lead_id":"67452426-51af-4e47-a752-8de29464bcc6","status":"rejected","reason":"Missing required field: name"}}
+2026-05-29 14:16:12 [INFO]: Processing lead [attempt 1] | {"lead_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9","job_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9"}
+2026-05-29 14:16:12 [INFO]: Lead routed | {"lead_id":"8e54818c-87ff-4198-9a02-b4b292eb6161","queue":"sales","lead_score":79,"effective_score":79,"confidence_score":85}
+2026-05-29 14:16:12 [INFO]: Lead pipeline completed | {"lead_id":"8e54818c-87ff-4198-9a02-b4b292eb6161","queue":"sales","score":79,"total_ms":4425}
+2026-05-29 14:16:12 [INFO]: Job completed | {"job_id":"8e54818c-87ff-4198-9a02-b4b292eb6161","result":{"lead_id":"8e54818c-87ff-4198-9a02-b4b292eb6161","status":"completed","queue":"sales","score":79,"duration_ms":4425}}
+2026-05-29 14:16:12 [DEBUG]: Starting AI enrichment | {"lead_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9","email":"kevin@b2bsaas.io"}
+2026-05-29 14:16:12 [INFO]: AI enrichment completed | {"lead_id":"56959e7d-b12c-4d32-bf16-704945be3796","intent":"evaluating","urgency":"medium","duration_ms":2205}
+2026-05-29 14:16:12 [DEBUG]: Deterministic score calculated | {"lead_id":"56959e7d-b12c-4d32-bf16-704945be3796","score":72,"breakdown":{"intent_signal":75,"urgency_signal":50,"completeness_signal":100,"company_signal":65}}
+2026-05-29 14:16:13 [INFO]: Lead scoring completed | {"lead_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35","lead_score":82,"confidence":90,"duration_ms":2079}
+2026-05-29 14:16:13 [INFO]: Lead routed | {"lead_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35","queue":"sales","lead_score":82,"effective_score":82,"confidence_score":90}
+2026-05-29 14:16:13 [INFO]: Lead pipeline completed | {"lead_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35","queue":"sales","score":82,"total_ms":4908}
+2026-05-29 14:16:13 [INFO]: Job completed | {"job_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35","result":{"lead_id":"01c1e83a-adc9-4b34-aac5-762c2b247e35","status":"completed","queue":"sales","score":82,"duration_ms":4908}}
+2026-05-29 14:16:14 [INFO]: Lead scoring completed | {"lead_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788","lead_score":95,"confidence":95,"duration_ms":2274}
+2026-05-29 14:16:14 [INFO]: Lead scoring completed | {"lead_id":"56959e7d-b12c-4d32-bf16-704945be3796","lead_score":72,"confidence":85,"duration_ms":2028}
+2026-05-29 14:16:14 [INFO]: Lead routed | {"lead_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788","queue":"sales","lead_score":95,"effective_score":95,"confidence_score":95}
+2026-05-29 14:16:14 [INFO]: Lead routed | {"lead_id":"56959e7d-b12c-4d32-bf16-704945be3796","queue":"sales","lead_score":72,"effective_score":72,"confidence_score":85}
+2026-05-29 14:16:14 [INFO]: Lead pipeline completed | {"lead_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788","queue":"sales","score":95,"total_ms":6210}
+2026-05-29 14:16:14 [INFO]: Lead pipeline completed | {"lead_id":"56959e7d-b12c-4d32-bf16-704945be3796","queue":"sales","score":72,"total_ms":4390}
+2026-05-29 14:16:14 [INFO]: Job completed | {"job_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788","result":{"lead_id":"bcaab0ad-a580-4cfe-a957-a1537fe2a788","status":"completed","queue":"sales","score":95,"duration_ms":6210}}
+2026-05-29 14:16:14 [INFO]: Job completed | {"job_id":"56959e7d-b12c-4d32-bf16-704945be3796","result":{"lead_id":"56959e7d-b12c-4d32-bf16-704945be3796","status":"completed","queue":"sales","score":72,"duration_ms":4390}}
+2026-05-29 14:16:14 [INFO]: AI enrichment completed | {"lead_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9","intent":"purchase_ready","urgency":"high","duration_ms":2304}
+2026-05-29 14:16:14 [DEBUG]: Deterministic score calculated | {"lead_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9","score":89,"breakdown":{"intent_signal":100,"urgency_signal":80,"completeness_signal":100,"company_signal":70}}
+2026-05-29 14:16:16 [INFO]: Lead scoring completed | {"lead_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9","lead_score":89,"confidence":95,"duration_ms":1779}
+2026-05-29 14:16:16 [INFO]: Lead routed | {"lead_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9","queue":"sales","lead_score":89,"effective_score":89,"confidence_score":95}
+2026-05-29 14:16:16 [INFO]: Lead pipeline completed | {"lead_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9","queue":"sales","score":89,"total_ms":4256}
+2026-05-29 14:16:16 [INFO]: Job completed | {"job_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9","result":{"lead_id":"ed9096aa-220b-4d6f-9714-4b1291e755c9","status":"completed","queue":"sales","score":89,"duration_ms":4256}}
+2026-05-29 14:16:33 [INFO]: Processing lead [attempt 1] | {"lead_id":"4e5e4aec-1f4c-4167-a498-9e7d6e92dac3","job_id":"4e5e4aec-1f4c-4167-a498-9e7d6e92dac3"}
+2026-05-29 14:16:33 [INFO]: Lead queued | {"lead_id":"4e5e4aec-1f4c-4167-a498-9e7d6e92dac3","source":"csv","email":"sarah.chen@techcorp.io"}
+2026-05-29 14:16:33 [INFO]: Lead queued | {"lead_id":"ad688e69-a4ef-46c9-9102-8ed881916467","source":"csv","email":"rahul@startupxyz.com"}
+2026-05-29 14:16:33 [INFO]: Lead queued | {"lead_id":"cd404148-b251-4e30-b905-2ad34e86683a","source":"csv","email":"emily.watson@globalretail.com"}
+2026-05-29 14:16:33 [INFO]: Processing lead [attempt 1] | {"lead_id":"ad688e69-a4ef-46c9-9102-8ed881916467","job_id":"ad688e69-a4ef-46c9-9102-8ed881916467"}
+2026-05-29 14:16:33 [WARN]: Lead rejected as duplicate | {"lead_id":"4e5e4aec-1f4c-4167-a498-9e7d6e92dac3","email":"sarah.chen@techcorp.io"}
+2026-05-29 14:16:33 [INFO]: Lead queued | {"lead_id":"2a0e6f0d-aee8-4d78-8248-e3aa4ca78718","source":"csv","email":"test@mailinator.com"}
+2026-05-29 14:16:33 [INFO]: Job completed | {"job_id":"4e5e4aec-1f4c-4167-a498-9e7d6e92dac3","result":{"lead_id":"4e5e4aec-1f4c-4167-a498-9e7d6e92dac3","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:33 [INFO]: Processing lead [attempt 1] | {"lead_id":"cd404148-b251-4e30-b905-2ad34e86683a","job_id":"cd404148-b251-4e30-b905-2ad34e86683a"}
+2026-05-29 14:16:33 [INFO]: Processing lead [attempt 1] | {"lead_id":"2a0e6f0d-aee8-4d78-8248-e3aa4ca78718","job_id":"2a0e6f0d-aee8-4d78-8248-e3aa4ca78718"}
+2026-05-29 14:16:33 [INFO]: Lead queued | {"lead_id":"8f4211dd-ee4b-4eb5-bc71-0c5b3ff22209","source":"csv","email":"james@agencypro.co"}
+2026-05-29 14:16:33 [INFO]: Lead queued | {"lead_id":"36a58951-0bcc-4fc0-9e58-62e9481e2b1f","source":"csv","email":"priya.sharma@enterprise-solutions.com"}
+2026-05-29 14:16:33 [INFO]: Processing lead [attempt 1] | {"lead_id":"8f4211dd-ee4b-4eb5-bc71-0c5b3ff22209","job_id":"8f4211dd-ee4b-4eb5-bc71-0c5b3ff22209"}
+2026-05-29 14:16:34 [INFO]: Lead queued | {"lead_id":"600e8e9b-1071-46af-a544-6ed2770f386b","source":"csv","email":"liu.wei@airesearch.org"}
+2026-05-29 14:16:34 [INFO]: Processing lead [attempt 1] | {"lead_id":"36a58951-0bcc-4fc0-9e58-62e9481e2b1f","job_id":"36a58951-0bcc-4fc0-9e58-62e9481e2b1f"}
+2026-05-29 14:16:34 [INFO]: Lead queued | {"lead_id":"5ff61119-502a-4923-a734-c98a82bfbeda","source":"csv","email":"marcus.j@scalefund.com"}
+2026-05-29 14:16:34 [INFO]: Lead queued | {"lead_id":"270c9e0c-ac09-4744-9e74-2b27b2d3b792","source":"csv","email":"ananya@medtech-innovations.com"}
+2026-05-29 14:16:34 [INFO]: Lead queued | {"lead_id":"1d76e266-a318-4fdc-92b4-e43ac308fb09","source":"csv","email":"fake@guerrillamail.com"}
+2026-05-29 14:16:34 [WARN]: Lead rejected as duplicate | {"lead_id":"ad688e69-a4ef-46c9-9102-8ed881916467","email":"rahul@startupxyz.com"}
+2026-05-29 14:16:34 [WARN]: Lead rejected as duplicate | {"lead_id":"cd404148-b251-4e30-b905-2ad34e86683a","email":"emily.watson@globalretail.com"}
+2026-05-29 14:16:34 [WARN]: Lead rejected at validation | {"lead_id":"2a0e6f0d-aee8-4d78-8248-e3aa4ca78718","reason":"Disposable/spam email domain detected: mailinator.com"}
+2026-05-29 14:16:34 [INFO]: Lead queued | {"lead_id":"eb05896d-403b-4f9d-821a-f142d59aa133","source":"csv","email":"derek.chow@logisticspro.net"}
+2026-05-29 14:16:34 [INFO]: Lead queued | {"lead_id":"35961f76-93f2-45e2-acec-105c91d725bb","source":"csv","email":"sofia.rossi@designstudio.it"}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"ad688e69-a4ef-46c9-9102-8ed881916467","result":{"lead_id":"ad688e69-a4ef-46c9-9102-8ed881916467","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"cd404148-b251-4e30-b905-2ad34e86683a","result":{"lead_id":"cd404148-b251-4e30-b905-2ad34e86683a","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"2a0e6f0d-aee8-4d78-8248-e3aa4ca78718","result":{"lead_id":"2a0e6f0d-aee8-4d78-8248-e3aa4ca78718","status":"rejected","reason":"Disposable/spam email domain detected: mailinator.com"}}
+2026-05-29 14:16:34 [INFO]: Processing lead [attempt 1] | {"lead_id":"600e8e9b-1071-46af-a544-6ed2770f386b","job_id":"600e8e9b-1071-46af-a544-6ed2770f386b"}
+2026-05-29 14:16:34 [INFO]: Processing lead [attempt 1] | {"lead_id":"5ff61119-502a-4923-a734-c98a82bfbeda","job_id":"5ff61119-502a-4923-a734-c98a82bfbeda"}
+2026-05-29 14:16:34 [INFO]: Processing lead [attempt 1] | {"lead_id":"270c9e0c-ac09-4744-9e74-2b27b2d3b792","job_id":"270c9e0c-ac09-4744-9e74-2b27b2d3b792"}
+2026-05-29 14:16:34 [INFO]: Lead queued | {"lead_id":"2ff105a5-b6d8-467a-9e79-4e9c8fb7f917","source":"csv","email":"noname@example.com"}
+2026-05-29 14:16:34 [INFO]: Lead queued | {"lead_id":"2d0022c7-027f-4754-9da4-8d943efe141a","source":"csv","email":"kevin@b2bsaas.io"}
+2026-05-29 14:16:34 [INFO]: POST /api/leads/csv | {"status":202,"duration_ms":501,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:16:34 [WARN]: Lead rejected as duplicate | {"lead_id":"8f4211dd-ee4b-4eb5-bc71-0c5b3ff22209","email":"james@agencypro.co"}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"8f4211dd-ee4b-4eb5-bc71-0c5b3ff22209","result":{"lead_id":"8f4211dd-ee4b-4eb5-bc71-0c5b3ff22209","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:34 [INFO]: Processing lead [attempt 1] | {"lead_id":"1d76e266-a318-4fdc-92b4-e43ac308fb09","job_id":"1d76e266-a318-4fdc-92b4-e43ac308fb09"}
+2026-05-29 14:16:34 [WARN]: Lead rejected as duplicate | {"lead_id":"5ff61119-502a-4923-a734-c98a82bfbeda","email":"marcus.j@scalefund.com"}
+2026-05-29 14:16:34 [WARN]: Lead rejected as duplicate | {"lead_id":"600e8e9b-1071-46af-a544-6ed2770f386b","email":"liu.wei@airesearch.org"}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"5ff61119-502a-4923-a734-c98a82bfbeda","result":{"lead_id":"5ff61119-502a-4923-a734-c98a82bfbeda","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"600e8e9b-1071-46af-a544-6ed2770f386b","result":{"lead_id":"600e8e9b-1071-46af-a544-6ed2770f386b","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:34 [INFO]: Processing lead [attempt 1] | {"lead_id":"eb05896d-403b-4f9d-821a-f142d59aa133","job_id":"eb05896d-403b-4f9d-821a-f142d59aa133"}
+2026-05-29 14:16:34 [INFO]: Processing lead [attempt 1] | {"lead_id":"35961f76-93f2-45e2-acec-105c91d725bb","job_id":"35961f76-93f2-45e2-acec-105c91d725bb"}
+2026-05-29 14:16:34 [WARN]: Lead rejected as duplicate | {"lead_id":"36a58951-0bcc-4fc0-9e58-62e9481e2b1f","email":"priya.sharma@enterprise-solutions.com"}
+2026-05-29 14:16:34 [WARN]: Lead rejected as duplicate | {"lead_id":"270c9e0c-ac09-4744-9e74-2b27b2d3b792","email":"ananya@medtech-innovations.com"}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"36a58951-0bcc-4fc0-9e58-62e9481e2b1f","result":{"lead_id":"36a58951-0bcc-4fc0-9e58-62e9481e2b1f","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"270c9e0c-ac09-4744-9e74-2b27b2d3b792","result":{"lead_id":"270c9e0c-ac09-4744-9e74-2b27b2d3b792","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:34 [INFO]: Processing lead [attempt 1] | {"lead_id":"2ff105a5-b6d8-467a-9e79-4e9c8fb7f917","job_id":"2ff105a5-b6d8-467a-9e79-4e9c8fb7f917"}
+2026-05-29 14:16:34 [INFO]: Processing lead [attempt 1] | {"lead_id":"2d0022c7-027f-4754-9da4-8d943efe141a","job_id":"2d0022c7-027f-4754-9da4-8d943efe141a"}
+2026-05-29 14:16:34 [WARN]: Lead rejected at validation | {"lead_id":"1d76e266-a318-4fdc-92b4-e43ac308fb09","reason":"Disposable/spam email domain detected: guerrillamail.com"}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"1d76e266-a318-4fdc-92b4-e43ac308fb09","result":{"lead_id":"1d76e266-a318-4fdc-92b4-e43ac308fb09","status":"rejected","reason":"Disposable/spam email domain detected: guerrillamail.com"}}
+2026-05-29 14:16:34 [WARN]: Lead rejected as duplicate | {"lead_id":"35961f76-93f2-45e2-acec-105c91d725bb","email":"sofia.rossi@designstudio.it"}
+2026-05-29 14:16:34 [WARN]: Lead rejected as duplicate | {"lead_id":"eb05896d-403b-4f9d-821a-f142d59aa133","email":"derek.chow@logisticspro.net"}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"35961f76-93f2-45e2-acec-105c91d725bb","result":{"lead_id":"35961f76-93f2-45e2-acec-105c91d725bb","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"eb05896d-403b-4f9d-821a-f142d59aa133","result":{"lead_id":"eb05896d-403b-4f9d-821a-f142d59aa133","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:34 [WARN]: Lead rejected as duplicate | {"lead_id":"2d0022c7-027f-4754-9da4-8d943efe141a","email":"kevin@b2bsaas.io"}
+2026-05-29 14:16:34 [WARN]: Lead rejected at validation | {"lead_id":"2ff105a5-b6d8-467a-9e79-4e9c8fb7f917","reason":"Missing required field: name"}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"2d0022c7-027f-4754-9da4-8d943efe141a","result":{"lead_id":"2d0022c7-027f-4754-9da4-8d943efe141a","status":"rejected","reason":"duplicate"}}
+2026-05-29 14:16:34 [INFO]: Job completed | {"job_id":"2ff105a5-b6d8-467a-9e79-4e9c8fb7f917","result":{"lead_id":"2ff105a5-b6d8-467a-9e79-4e9c8fb7f917","status":"rejected","reason":"Missing required field: name"}}
+2026-05-29 14:16:56 [INFO]: GET /api/admin/stats | {"status":200,"duration_ms":260,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:17:33 [INFO]: GET /api/admin/queue/rejected | {"status":200,"duration_ms":59,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:18:33 [INFO]: GET /api/admin/queue/sales | {"status":200,"duration_ms":35,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:18:59 [INFO]: GET /api/admin/queue/nurture | {"status":200,"duration_ms":21,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:19:09 [INFO]: GET /api/admin/stats | {"status":200,"duration_ms":86,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:19:20 [INFO]: GET /api/admin/queue/sales | {"status":200,"duration_ms":38,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:19:28 [INFO]: GET /api/admin/queue/rejected | {"status":200,"duration_ms":29,"ip":"::ffff:172.19.0.1"}
+2026-05-29 14:20:38 [INFO]: SIGTERM received — shutting down gracefully

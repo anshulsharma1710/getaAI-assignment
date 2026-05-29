@@ -1,0 +1,30 @@
+{
+  "name": "geta-lead-pipeline",
+  "version": "1.0.0",
+  "description": "AI-powered inbound lead processing and enrichment workflow",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "worker": "node src/workers/leadWorker.js"
+  },
+  "dependencies": {
+    "bullmq": "^5.7.0",
+    "cors": "^2.8.5",
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.3.1",
+    "helmet": "^7.1.0",
+    "ioredis": "^5.4.1",
+    "mongoose": "^8.4.0",
+    "multer": "^1.4.5-lts.1",
+    "openai": "^4.104.0",
+    "uuid": "^10.0.0",
+    "winston": "^3.13.0",
+    "winston-mongodb": "^5.1.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.3"
+  }
+}
